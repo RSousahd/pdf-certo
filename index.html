@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1% — A Travessia do Poucos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            900: '#0a0a0b',
+                            800: '#121214',
+                            700: '#1a1a1d',
+                            600: '#232326',
+                        },
+                        ember: {
+                            500: '#c9a227',
+                            400: '#d4b43a',
+                            300: '#e0c54d',
+                        },
+                        ash: {
+                            400: '#9ca3af',
+                            300: '#d1d5db',
+                            200: '#e5e7eb',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Crimson Pro', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'reveal': 'reveal 1.2s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        reveal: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-void-900 text-ash-200 font-sans antialiased overflow-x-hidden">
+    
+    <!-- Ambient Noise Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-50 opacity-[0.03]" id="noise-overlay"></div>
+    
+    <!-- Progress Indicator -->
+    <div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-ember-500 to-amber-600 z-40 transition-all duration-300" id="progress-bar" style="width: 0%"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-30 transition-all duration-500" id="main-nav">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-medium text-ash-200 tracking-tight">
+                1<span class="text-ember-500">%</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+                <a href="#manifesto" class="text-ash-400 hover:text-ember-400 transition-colors">O Chamado</a>
+                <a href="#antes" class="text-ash-400 hover:text-ember-400 transition-colors">Antes</a>
+                <a href="#depois" class="text-ash-400 hover:text-ember-400 transition-colors">Depois</a>
+                <a href="#fronteira" class="px-5 py-2 border border-ember-500/30 text-ember-400 hover:bg-ember-500/10 transition-all rounded-sm">A Travessia</a>
+            </div>
+            <button class="md:hidden text-ash-400" id="mobile-menu-btn">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 bg-void-900/98 z-40 hidden flex-col items-center justify-center gap-8" id="mobile-menu">
+        <button class="absolute top-6 right-6 text-ash-400" id="close-menu-btn">
+            <i data-feather="x"></i>
+        </button>
+        <a href="#manifesto" class="text-2xl font-serif text-ash-200">O Chamado</a>
+        <a href="#antes" class="text-2xl font-serif text-ash-200">Antes</a>
+        <a href="#depois" class="text-2xl font-serif text-ash-200">Depois</a>
+        <a href="#fronteira" class="text-xl text-ember-400 border-b border-ember-500/30 pb-1">A Travessia</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-gradient-to-b from-void-800/50 via-void-900 to-void-900"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-ember-500/5 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-amber-600/5 rounded-full blur-2xl animate-float"></div>
+        
+        <!-- Vertical Line -->
+        <div class="absolute left-1/2 top-0 w-px h-32 bg-gradient-to-b from-transparent via-ember-500/30 to-transparent"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <p class="text-ember-400 text-sm tracking-[0.3em] uppercase mb-8 opacity-0 animate-reveal" style="animation-delay: 0.2s;">
+                Nem todos foram chamados para a superfície
+            </p>
+            
+            <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl font-medium text-ash-200 mb-6 opacity-0 animate-reveal" style="animation-delay: 0.5s;">
+                1<span class="text-ember-500">%</span>
+            </h1>
+            
+            <p class="font-serif text-xl md:text-2xl text-ash-400 italic mb-12 max-w-2xl mx-auto leading-relaxed opacity-0 animate-reveal" style="animation-delay: 0.8s;">
+                "A travessia — desde sempre — foi para poucos."
+            </p>
+            
+            <div class="opacity-0 animate-reveal" style="animation-delay: 1.1s;">
+                <a href="#manifesto" class="inline-flex items-center gap-3 text-ash-400 hover:text-ember-400 transition-all group">
+                    <span class="text-sm tracking-widest uppercase">Descer</span>
+                    <i data-feather="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-ash-500">
+            <div class="w-px h-16 bg-gradient-to-b from-ember-500/50 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Manifesto Section -->
+    <section id="manifesto" class="py-32 relative">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="space-y-16">
+                <div class="reveal-on-scroll">
+                    <p class="text-ember-400 text-xs tracking-[0.3em] uppercase mb-6">O Reconhecimento</p>
+                    <p class="font-serif text-2xl md:text-3xl text-ash-300 leading-relaxed">
+                        Alguns aprendem a viver nas margens. Outros sentem — <span class="text-ash-200">sem linguagem, sem nome, sem explicação</span> — que existe um ponto onde a fé deixa de ser discurso e passa a ser <span class="text-ember-400">peso</span>.
+                    </p>
+                </div>
+                
+                <div class="reveal-on-scroll">
+                    <div class="w-12 h-px bg-ember-500/30 mb-8"></div>
+                    <p class="text-lg text-ash-400 leading-relaxed">
+                        Se você chegou até aqui, já percebeu: há um incômodo que não se resolve com mais mensagens, mais estudos, mais ambiente.
+                    </p>
+                </div>
+                
+                <div class="reveal-on-scroll">
+                    <p class="text-lg text-ash-400 leading-relaxed">
+                        Você crê. Mas algo permanece <span class="text-ash-200">raso</span>.
+                    </p>
+                </div>
+                
+                <div class="reveal-on-scroll bg-void-800/50 border-l-2 border-ember-500/30 pl-8 py-6">
+                    <p class="font-serif text-xl text-ash-300 italic">
+                        "Não é crise de fé. É <span class="text-ember-400">fratura de profundidade</span>."
+                    </p>
+                </div>
+                
+                <div class="reveal-on-scroll">
+                    <p class="text-lg text-ash-400 leading-relaxed">
+                        É a sensação silenciosa de que a maioria parou antes da travessia e chamou isso de <span class="text-ash-200">maturidade</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section class="py-32 bg-void-800/30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-ember-500/5 via-transparent to-transparent"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal-on-scroll">
+                    <p class="text-ember-400 text-xs tracking-[0.3em] uppercase mb-6">O Diagnóstico</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-ash-200 mb-8">
+                        O problema nunca foi falta de fé.
+                    </h2>
+                    <p class="font-serif text-3xl text-ember-400">
+                        Foi excesso de superfície.
+                    </p>
+                </div>
+                
+                <div class="space-y-6 reveal-on-scroll">
+                    <p class="text-ash-400 leading-relaxed">
+                        Fomos condicionados a permanecer onde é seguro. Onde tudo é explicado rápido. Onde o custo é administrável.
+                    </p>
+                    <p class="text-ash-400 leading-relaxed">
+                        Onde ninguém precisa morrer para continuar pertencendo.
+                    </p>
+                    <div class="pt-4">
+                        <p class="font-serif text-lg text-ash-300 italic border-l-2 border-ember-500/30 pl-6">
+                            "Mas a verdade nunca se entrega onde o ego permanece intacto."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Path Section -->
+    <section class="py-32">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <p class="text-ember-400 text-xs tracking-[0.3em] uppercase mb-6">O Caminho</p>
+                <p class="font-serif text-2xl md:text-3xl text-ash-300 leading-relaxed">
+                    Desde o início, a Escritura aponta para um <span class="text-ash-200">caminho estreito</span> — não para um espaço confortável.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="reveal-on-scroll text-center p-8 border border-void-700 hover:border-ember-500/20 transition-all group">
+                    <div class="w-12 h-12 mx-auto mb-6 rounded-full bg-void-700 flex items-center justify-center group-hover:bg-ember-500/10 transition-all">
+                        <i data-feather="minimize-2" class="w-5 h-5 text-ember-400"></i>
+                    </div>
+                    <h3 class="font-serif text-lg text-ash-200 mb-3">Estreito</h3>
+                    <p class="text-sm text-ash-500">Não é sobre restrição, mas sobre precisão.</p>
+                </div>
+                
+                <div class="reveal-on-scroll text-center p-8 border border-void-700 hover:border-ember-500/20 transition-all group" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 mx-auto mb-6 rounded-full bg-void-700 flex items-center justify-center group-hover:bg-ember-500/10 transition-all">
+                        <i data-feather="anchor" class="w-5 h-5 text-ember-400"></i>
+                    </div>
+                    <h3 class="font-serif text-lg text-ash-200 mb-3">Travessia</h3>
+                    <p class="text-sm text-ash-500">Não é destino, é processo de atravessar.</p>
+                </div>
+                
+                <div class="reveal-on-scroll text-center p-8 border border-void-700 hover:border-ember-500/20 transition-all group" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 mx-auto mb-6 rounded-full bg-void-700 flex items-center justify-center group-hover:bg-ember-500/10 transition-all">
+                        <i data-feather="users" class="w-5 h-5 text-ember-400"></i>
+                    </div>
+                    <h3 class="font-serif text-lg text-ash-200 mb-3">Poucos</h3>
+                    <p class="text-sm text-ash-500">Não por mérito, mas por aceitação do custo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What It Is Section -->
+    <section class="py-32 bg-void-800/30 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="grid md:grid-cols-5 gap-12 items-start">
+                <div class="md:col-span-2 reveal-on-scroll">
+                    <p class="text-ember-400 text-xs tracking-[0.3em] uppercase mb-6">O Que É</p>
+                    <h2 class="font-serif text-5xl md:text-6xl text-ash-200">
+                        "1%" <span class="text-ember-500">não</span> é um livro.
+                    </h2>
+                </div>
+                
+                <div class="md:col-span-3 space-y-8 reveal-on-scroll">
+                    <p class="font-serif text-2xl text-ash-300">
+                        É um <span class="text-ember-400">ponto de ruptura</span>.
+                    </p>
+                    <p class="text-ash-400 leading-relaxed">
+                        Um chamado silencioso aos que já perceberam que fé decorativa não sustenta peso eterno. Aos que entendem que profundidade exige renúncia. Que maturidade espiritual exige confronto interno.
+                    </p>
+                    <div class="bg-void-900/50 p-6 border-l-2 border-ember-500">
+                        <p class="font-serif text-lg text-ash-200">
+                            "Não fala de privilégio. Fala de <span class="text-ember-400">sacrifício</span>."
+                        </p>
+                    </div>
+                    <p class="text-ash-400 leading-relaxed">
+                        Não conduz ao centro do palco. Conduz ao <span class="text-ash-200">altar</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Origin Section -->
+    <section class="py-32">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="reveal-on-scroll mb-16">
+                <p class="text-ember-400 text-xs tracking-[0.3em] uppercase mb-6">A Origem</p>
+                <p class="text-lg text-ash-400 leading-relaxed">
+                    Este conteúdo não nasceu de teorias organizadas.
+                </p>
+            </div>
+            
+            <div class="space-y-8">
+                <div class="reveal-on-scroll flex gap-6 items-start">
+                    <div class="w-8 h-8 rounded-full bg-ember-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-feather="book-open" class="w-4 h-4 text-ember-400"></i>
+                    </div>
+                    <p class="text-ash-300">Da Escritura lida com temor — não para confirmação, mas para <span class="text-ash-200">exposição</span>.</p>
+                </div>
+                
+                <div class="reveal-on-scroll flex gap-6 items-start">
+                    <div class="w-8 h-8 rounded-full bg-ember-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-feather="heart" class="w-4 h-4 text-ember-400"></i>
+                    </div>
+                    <p class="text-ash-300">Da dor que não foi <span class="text-ash-200">desperdiçada</span>.</p>
+                </div>
+                
+                <div class="reveal-on-scroll flex gap-6 items-start">
+                    <div class="w-8 h-8 rounded-full bg-ember-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-feather="scissors" class="w-4 h-4 text-ember-400"></i>
+                    </div>
+                    <p class="text-ash-300">Da renúncia que <span class="text-ash-200">reorganiza o eixo do olhar</span>.</p>
+                </div>
+                
+                <div class="reveal-on-scroll flex gap-6 items-start">
+                    <div class="w-8 h-8 rounded-full bg-ember-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-feather="volume-x" class="w-4 h-4 text-ember-400"></i>
+                    </div>
+                    <p class="text-ash-300">Do silêncio onde o ruído religioso não alcança.</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 reveal-on-scroll">
+                <div class="border border-ember-500/20 p-8 text-center">
+                    <p class="font-serif text-xl text-ash-200 mb-4">Aqui não há atalhos. Não há sistemas.</p>
+                    <p class="font-serif text-2xl text-ember-400">Não há conforto espiritual embalado para consumo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section id="antes" class="py-32 bg-void-800/30">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Before -->
+                <div class="reveal-on-scroll">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full bg-void-700 flex items-center justify-center">
+                            <i data-feather="cloud" class="w-5 h-5 text-ash-500"></i>
+                        </div>
+                        <p class="text-ash-500 text-sm tracking-[0.2em] uppercase">Antes da Travessia</p>
+                    </div>
+                    
+                    <h3 class="font-serif text-2xl text-ash-200 mb-8">Você caminha assim:</h3>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex gap-4 text-ash-400">
+                            <span class="text-ember-500/50">—</span>
+                            <span>Você crê, mas sente que algo não se encaixa.</span>
+                        </li>
+                        <li class="flex gap-4 text-ash-400">
+                            <span class="text-ember-500/50">—</span>
+                            <span>Busca, mas sempre encontra respostas prontas demais.</span>
+                        </li>
+                        <li class="flex gap-4 text-ash-400">
+                            <span class="text-ember-500/50">—</span>
+                            <span>Percebe que muitos falam de Deus, mas poucos são reconstruídos por Ele.</span>
+                        </li>
+                        <li class="flex gap-4 text-ash-400">
+                            <span class="text-ember-500/50">—</span>
+                            <span>Sente que existe mais — e isso não traz paz, traz <span class="text-ash-200">inquietação</span>.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- After -->
+                <div class="reveal-on-scroll" id="depois">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full bg-ember-500/10 flex items-center justify-center">
+                            <i data-feather="sun" class="w-5 h-5 text-ember-400"></i>
+                        </div>
+                        <p class="text-ember-400 text-sm tracking-[0.2em] uppercase">Depois da Travessia</p>
+                    </div>
+                    
+                    <h3 class="font-serif text-2xl text-ash-200 mb-8">Você compreende:</h3>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex gap-4 text-ash-300">
+                            <span class="text-ember-500">—</span>
+                            <span>O <span class="text-ash-200">custo da profundidade</span>.</span>
+                        </li>
+                        <li class="flex gap-4 text-ash-300">
+                            <span class="text-ember-500">—</span>
+                            <span>Discernindo fé viva de performance religiosa.</span>
+                        </li>
+                        <li class="flex gap-4 text-ash-300">
+                            <span class="text-ember-500">—</span>
+                            <span>Desenvolvendo maturidade espiritual — não dependência emocional.</span>
+                        </li>
+                        <li class="flex gap-4 text-ash-300">
+                            <span class="text-ember-500">—</span>
+                            <span>Alinhando consciência e verdade, mesmo quando isso cobra <span class="text-ash-200">perdas reais</span>.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-20 text-center reveal-on-scroll">
+                <p class="font-serif text-2xl md:text-3xl text-ash-200">
+                    Você não se torna confortável.<br>
+                    <span class="text-ember-400">Você se torna íntegro.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resistance Section -->
+    <section class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-ember-500/5 to-transparent"></div>
+        
+        <div class="max-w-3xl mx-auto px-6 relative z-10">
+            <div class="reveal-on-scroll text-center mb-16">
+                <p class="text-ember-400 text-xs tracking-[0.3em] uppercase mb-6">O Momento Presente</p>
+            </div>
+            
+            <div class="space-y-12">
+                <div class="reveal-on-scroll">
+                    <p class="font-serif text-2xl text-ash-300 leading-relaxed text-center">
+                        Talvez algo dentro de você esteja <span class="text-ash-200">resistindo</span> agora.
+                    </p>
+                </div>
+                
+                <div class="reveal-on-scroll space-y-6 text-ash-400">
+                    <p>Não como negação, mas como <span class="text-ash-200">reconhecimento</span>.</p>
+                    
+                    <p>Talvez pense que isso não é para você. Mas essa resistência não nasce da incapacidade — nasce do <span class="text-ash-200">peso que você já sentiu</span>.</p>
+                    
+                    <p>Talvez diga que depois será melhor. Mas a profundidade nunca se adapta ao tempo conveniente.</p>
+                </div>
+                
+                <div class="reveal-on-scroll bg-void-800/50 border border-ember-500/20 p-8 text-center">
+                    <p class="font-serif text-xl text-ember-400 mb-4">Talvez pareça profundo demais.</p>
+                    <p class="text-ash-200 text-lg">E é exatamente por isso que não é superficial.</p>
+                </div>
+                
+                <div class="reveal-on-scroll text-center">
+                    <p class="font-serif text-2xl text-ash-300">
+                        O raso <span class="text-ash-500">consola</span>.<br>
+                        O profundo <span class="text-ember-400">redefine</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Frontier / CTA Section -->
+    <section id="fronteira" class="py-32 bg-void-800/50 relative">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ember-500/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ember-500/30 to-transparent"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <p class="text-ember-400 text-xs tracking-[0.3em] uppercase mb-6">A Decisão</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-ash-200 mb-6">
+                    Este não é um botão de compra.
+                </h2>
+                <p class="font-serif text-3xl text-ember-400">
+                    É uma <span class="italic">fronteira</span>.
+                </p>
+            </div>
+            
+            <div class="space-y-8 mb-16 reveal-on-scroll">
+                <p class="text-ash-400 text-center leading-relaxed">
+                    Ao avançar, você não está adquirindo um livro. Está assumindo que <span class="text-ash-200">não quer mais viver onde a fé não custa nada</span>.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="p-6">
+                        <p class="text-ember-400 font-serif text-lg mb-2">O custo é real.</p>
+                    </div>
+                    <div class="p-6 border-x border-void-700">
+                        <p class="text-ember-400 font-serif text-lg mb-2">A decisão é pessoal.</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-ember-400 font-serif text-lg mb-2">A travessia — desde sempre — foi para poucos.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Button -->
+            <div class="reveal-on-scroll text-center">
+                <a 
+  href="https://a.co/d/8QOXW3L" 
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group relative inline-flex items-center justify-center"
+  id="cta-button"
+>
+
+                    <div class="absolute inset-0 bg-gradient-to-r from-ember-500 to-amber-600 rounded-sm blur opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                    <div class="relative px-12 py-6 bg-void-900 border border-ember-500/50 rounded-sm hover:bg-void-800 transition-all">
+                        <span class="font-serif text-xl text-ember-400 group-hover:text-ember-300 transition-colors">Assumir o Custo</span>
+                        <div class="mt-2 flex items-center justify-center gap-2 text-ash-500 text-sm">
+                            <span>Avançar é assumir o custo</span>
+                            <i data-feather="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                
+                <p class="mt-8 text-ash-500 text-sm">
+                    <i data-feather="lock" class="w-3 h-3 inline mr-1"></i>
+                    Acesso imediato • Conteúdo digital • Para sempre
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-void-700">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="text-center md:text-left">
+                    <p class="font-serif text-2xl text-ash-200 mb-2">1<span class="text-ember-500">%</span></p>
+                    <p class="text-ash-500 text-sm">A travessia do poucos.</p>
+                </div>
+                <!--
+                <div class="flex items-center gap-6 text-ash-500">
+                    <a href="#" class="hover:text-ember-400 transition-colors">
+                        <i data-feather="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="hover:text-ember-400 transition-colors">
+                        <i data-feather="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        -->
+            <div class="mt-12 pt-8 border-t border-void-700 text-center">
+                <p class="text-ash-600 text-xs tracking-widest uppercase">
+                    "Muitos são chamados. Poucos escolhem atravessar."
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="fixed inset-0 bg-void-900/95 z-50 hidden items-center justify-center p-6" id="modal">
+        <div class="max-w-md w-full bg-void-800 border border-ember-500/20 p-8 rounded-sm relative">
+            <button class="absolute top-4 right-4 text-ash-500 hover:text-ash-300" id="close-modal">
+                <i data-feather="x"></i>
+            </button>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-ember-500/10 flex items-center justify-center">
+                    <i data-feather="alert-circle" class="w-8 h-8 text-ember-400"></i>
+                </div>
+                
+                <h3 class="font-serif text-2xl text-ash-200 mb-4">Você está pronto?</h3>
+                
+                <p class="text-ash-400 mb-6 leading-relaxed">
+                    Esta decisão não pode ser desfeita. O conteúdo de "1%" foi projetado para <span class="text-ash-200">perturbar</span>, não para agradar.
+                </p>
+                
+                <div class="space-y-3">
+                    <button class="w-full py-4 bg-gradient-to-r from-ember-500 to-amber-600 text-void-900 font-medium rounded-sm hover:opacity-90 transition-opacity">
+                        Confirmar — Quero Atravessar
+                    </button>
+                    <button class="w-full py-4 border border-void-600 text-ash-500 rounded-sm hover:border-ash-500 transition-colors" id="cancel-modal">
+                        Ainda não estou pronto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>
